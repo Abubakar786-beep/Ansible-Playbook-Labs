@@ -1,0 +1,19 @@
+---
+# Create Multiple Users (Loop)
+- name: Create Users
+  hosts: all
+  become: yes
+
+  vars:
+    users:
+      - dev1
+      - dev2
+      - tester
+      - manager
+
+  tasks:
+    - name: Create users
+      user:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ users }}"

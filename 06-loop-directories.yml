@@ -1,0 +1,19 @@
+---
+- name: Create Directories
+  hosts: all
+  become: yes
+
+  vars:
+    dirs:
+      - /opt/dev
+      - /opt/test
+      - /opt/backup
+      - /opt/project
+
+  tasks:
+
+    - name: Create directories
+      file:
+        path: "{{ item }}"
+        state: directory
+      loop: "{{ dirs }}"

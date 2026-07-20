@@ -1,0 +1,10 @@
+---
+- name: Copy Website
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Copy index page
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html

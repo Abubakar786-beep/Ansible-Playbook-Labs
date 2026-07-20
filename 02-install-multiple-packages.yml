@@ -1,0 +1,19 @@
+---
+# Varible Usage
+- name: Install Packages
+  hosts: all
+  become: yes
+
+  vars:
+    packages:
+      - git
+      - curl
+      - vim
+      - tree
+      - unzip
+
+  tasks:
+    - name: Install packages
+      apt:
+        name: "{{ packages }}"
+        state: present
